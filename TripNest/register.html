@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TripNest | Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Poppins',system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+
+:root{
+  --brand:#2563eb;
+  --brand-2:#7c3aed;
+  --accent:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+  --border:#e2e8f0;
+  --muted:#64748b;
+  --radius:14px;
+}
+
+/* HEADER */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:20px;background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.2px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{padding:8px 14px;border-radius:10px;font-size:14px;font-weight:500;color:#334155;transition:background .15s,color .15s}
+.nav a:hover{background:#f1f5f9;color:#0f172a}
+.nav .cta{background:var(--accent);color:#fff;padding:8px 18px;border-radius:10px}
+.nav .cta:hover{opacity:.9}
+
+/* PAGE */
+.login-page{background:linear-gradient(135deg,#eff6ff 0%,#f5f3ff 100%)}
+
+/* WRAP */
+.login-wrap{
+  min-height:calc(100vh - 64px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 24px;
+}
+
+/* SHELL */
+.login-shell{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  max-width:940px;
+  width:100%;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(15,23,42,.13),0 4px 16px rgba(15,23,42,.06);
+}
+
+/* LEFT BRAND */
+.login-brand{
+  position:relative;
+  overflow:hidden;
+  padding:52px 44px;
+  background:linear-gradient(150deg,#1e3a8a 0%,#2563eb 50%,#6d28d9 100%);
+  color:#fff;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.login-brand::before{
+  content:'';position:absolute;
+  width:360px;height:360px;border-radius:50%;
+  background:rgba(255,255,255,0.06);
+  top:-100px;right:-100px;
+}
+.login-brand::after{
+  content:'';position:absolute;
+  width:220px;height:220px;border-radius:50%;
+  background:rgba(255,255,255,0.04);
+  bottom:40px;right:20px;
+}
+
+.login-badge{
+  display:inline-block;
+  padding:5px 14px;border-radius:999px;
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.25);
+  font-size:11px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  color:rgba(255,255,255,0.9);
+  margin-bottom:22px;width:fit-content;
+  position:relative;z-index:1;
+}
+
+.login-brand h1{
+  font-size:clamp(26px,2.8vw,34px);
+  font-weight:700;line-height:1.2;
+  margin-bottom:14px;
+  position:relative;z-index:1;
+}
+
+.login-brand>p{
+  font-size:14px;color:rgba(255,255,255,0.72);
+  line-height:1.65;margin-bottom:32px;
+  max-width:300px;position:relative;z-index:1;
+}
+
+.login-perks{
+  display:flex;flex-direction:column;gap:13px;
+  position:relative;z-index:1;
+}
+
+.login-perks span{
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:500;
+  color:rgba(255,255,255,0.85);
+}
+
+.perk-check{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,0.18);
+  border:1.5px solid rgba(255,255,255,0.35);
+  display:flex;align-items:center;justify-content:center;
+}
+.perk-check svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* RIGHT FORM */
+.login-form-pane{
+  background:#fff;
+  padding:48px 44px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+
+.login-top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:32px;
+}
+.login-top .logo{font-size:18px}
+.login-top a:last-child{
+  font-size:12px;color:var(--muted);font-weight:500;
+  padding:6px 12px;border-radius:8px;
+  border:1px solid var(--border);
+  transition:background .15s,color .15s;
+}
+.login-top a:last-child:hover{background:#f8fafc;color:#0f172a}
+
+.login-form-title{font-size:22px;font-weight:700;color:#0f172a;margin-bottom:5px}
+.login-form-sub{font-size:13px;color:var(--muted);margin-bottom:26px}
+
+/* FORM */
+.login-form{display:flex;flex-direction:column}
+
+.name-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.login-field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px}
+
+.login-field label{font-size:12px;font-weight:600;color:#334155;letter-spacing:.3px}
+
+.login-field input{
+  height:46px;
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:0 14px;
+  font-size:14px;color:#0f172a;
+  background:#f8fafc;outline:none;
+  transition:border-color .2s,background .2s,box-shadow .2s;
+  -webkit-appearance:none;
+}
+.login-field input::placeholder{color:#94a3b8}
+.login-field input:hover{border-color:#cbd5e1;background:#fff}
+.login-field input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.login-field input.input-error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.08)}
+
+/* Strength meter */
+.strength-bars{display:flex;gap:4px;margin-top:7px}
+.sbar{flex:1;height:3px;border-radius:3px;background:#e2e8f0;transition:background .3s}
+.sbar.weak{background:#ef4444}
+.sbar.fair{background:#f97316}
+.sbar.good{background:#eab308}
+.sbar.strong{background:#22c55e}
+.strength-text{font-size:11px;color:#94a3b8;margin-top:4px;min-height:14px}
+
+/* Error */
+.form-error{
+  display:none;font-size:12px;color:#dc2626;
+  background:#fef2f2;border:1px solid #fecaca;
+  border-radius:8px;padding:10px 14px;
+  margin-bottom:14px;
+}
+
+/* Submit */
+.login-submit{
+  width:100%;height:48px;border:none;
+  border-radius:12px;background:var(--accent);
+  color:#fff;font-size:14px;font-weight:600;
+  cursor:pointer;letter-spacing:.3px;
+  transition:opacity .2s,transform .1s;
+  margin-bottom:18px;
+}
+.login-submit:hover{opacity:.9}
+.login-submit:active{transform:scale(.99)}
+
+/* Login link */
+.login-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:6px;font-size:13px;color:var(--muted);
+}
+.login-row a{color:var(--brand);font-weight:600;transition:color .15s}
+.login-row a:hover{color:var(--brand-2)}
+
+/* Mobile */
+@media(max-width:720px){
+  .login-shell{grid-template-columns:1fr}
+  .login-brand{display:none}
+  .login-form-pane{padding:36px 24px}
+  .name-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="login-page">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">TripNest</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html#destinations">Destinations</a>
+      <a href="index.html#hotels">Hotels</a>
+      <a href="index.html#packages">Packages</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="login.html">Login</a>
+      <a href="register.html" class="cta" aria-current="page">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main class="login-wrap">
+  <section class="login-shell" aria-labelledby="register-title">
+
+    <!-- LEFT PANEL -->
+    <div class="login-brand">
+      <span class="login-badge">TripNest New Member</span>
+      <h1>Create your travel account.</h1>
+      <p>Register once to save itineraries, track bookings, and receive exclusive travel offers.</p>
+      <div class="login-perks">
+        <span>
+          <span class="perk-check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+          Save favourite destinations
+        </span>
+        <span>
+          <span class="perk-check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+          Access member-only package deals
+        </span>
+        <span>
+          <span class="perk-check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+          Faster future checkouts
+        </span>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-form-pane">
+      <div class="login-top">
+        <a class="logo" href="index.html">TripNest</a>
+        <a href="index.html">Back to home</a>
+      </div>
+
+      <h2 class="login-form-title" id="register-title">Register</h2>
+      <p class="login-form-sub">Create your account to start planning your next trip.</p>
+
+      <form class="login-form" id="register-form" novalidate>
+
+        <div class="name-row">
+          <div class="login-field">
+            <label for="first-name">First Name</label>
+            <input id="first-name" type="text" placeholder="First name" autocomplete="given-name">
+          </div>
+          <div class="login-field">
+            <label for="last-name">Last Name</label>
+            <input id="last-name" type="text" placeholder="Last name" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="register-email">Email</label>
+          <input id="register-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+
+        <div class="login-field">
+          <label for="register-password">Password</label>
+          <input id="register-password" type="password" placeholder="Create a password" autocomplete="new-password">
+          <div class="strength-bars">
+            <div class="sbar" id="sb1"></div>
+            <div class="sbar" id="sb2"></div>
+            <div class="sbar" id="sb3"></div>
+            <div class="sbar" id="sb4"></div>
+          </div>
+          <div class="strength-text" id="strength-text"></div>
+        </div>
+
+        <div class="login-field">
+          <label for="confirm-password">Confirm Password</label>
+          <input id="confirm-password" type="password" placeholder="Re-enter your password" autocomplete="new-password">
+        </div>
+
+        <p id="register-error" class="form-error" role="alert" aria-live="polite"></p>
+
+        <button class="login-submit" type="submit">Create Account</button>
+      </form>
+
+      <div class="login-row">
+        <span>Already have an account?</span>
+        <a href="login.html">Go to login</a>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script>
+(function(){
+  var form  = document.getElementById('register-form');
+  var pwd   = document.getElementById('register-password');
+  var conf  = document.getElementById('confirm-password');
+  var errEl = document.getElementById('register-error');
+  var bars  = ['sb1','sb2','sb3','sb4'].map(function(id){return document.getElementById(id)});
+  var stTxt = document.getElementById('strength-text');
+
+  function getStrength(p){
+    var s=0;
+    if(p.length>=8)s++;
+    if(p.length>=12)s++;
+    if(/[A-Z]/.test(p)&&/[a-z]/.test(p))s++;
+    if(/\d/.test(p))s++;
+    if(/[^A-Za-z0-9]/.test(p))s++;
+    return Math.min(4,s);
+  }
+
+  pwd.addEventListener('input',function(){
+    var s=pwd.value?getStrength(pwd.value):0;
+    var cls=['','weak','fair','good','strong'];
+    var lbl=['','Weak','Fair','Good','Strong'];
+    var col=['','#ef4444','#f97316','#eab308','#22c55e'];
+    bars.forEach(function(b,i){b.className='sbar '+(i<s?cls[s]:'')});
+    stTxt.textContent=pwd.value?lbl[s]:'';
+    stTxt.style.color=col[s];
+  });
+
+  function showErr(msg){errEl.textContent=msg;errEl.style.display='block';}
+  function clearErr(){errEl.style.display='none';}
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();clearErr();
+    var fn=document.getElementById('first-name').value.trim();
+    var em=document.getElementById('register-email').value.trim();
+    var pw=pwd.value;
+    var co=conf.value;
+    if(!fn){showErr('Please enter your first name.');return;}
+    if(!em||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showErr('Please enter a valid email address.');return;}
+    if(pw.length<8){showErr('Password must be at least 8 characters.');return;}
+    if(pw!==co){
+      showErr('Passwords do not match. Please try again.');
+      conf.classList.add('input-error');conf.focus();return;
+    }
+    conf.classList.remove('input-error');
+    window.location.href='login.html';
+  });
+
+  conf.addEventListener('input',function(){conf.classList.remove('input-error');clearErr();});
+})();
+</script>
+</body>
+</html>

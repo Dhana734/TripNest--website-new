@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TripNest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#">TripNest</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-btn" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </label>
+    <nav class="nav">
+      <a href="#destinations">Destinations</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#travel">Travel Options</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact" class="cta">Sign In</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Find your perfect escape</h1>
+      <p>Discover destinations, compare hotels, and book your next adventure with TripNest.</p>
+      <form class="search-form" action="#">
+        <div class="form-group">
+          <label for="q">Destination</label>
+          <input id="q" type="text" placeholder="City, country or place">
+        </div>
+        <div class="form-group">
+          <label for="checkin">Check-in</label>
+          <input id="checkin" type="date">
+        </div>
+        <div class="form-group">
+          <label for="checkout">Check-out</label>
+          <input id="checkout" type="date">
+        </div>
+        <div class="form-group">
+          <label for="guests">Guests</label>
+          <input id="guests" type="number" min="1" value="2">
+        </div>
+        <button class="btn-primary" type="submit">Search</button>
+      </form>
+      <div class="explore-form">
+        <div class="form-group">
+          <label for="state-select">State</label>
+          <select id="state-select">
+            <option value="" selected>Select a state</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="city-list">Cities to explore</label>
+          <div id="city-list" class="city-list"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="save-cities" type="button">Save Selection</button>
+        </div>
+        <div id="selected-cities" class="selected-cities"></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop" alt="Tropical beach">
+    </div>
+  </div>
+</section>
+
+<section id="destinations" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Popular Destinations</h2>
+      <p>Handpicked places loved by travelers around the world.</p>
+    </div>
+    <h3 class="group-title">South India</h3>
+    <div class="cards-grid group">
+      <article class="card"><img src="https://loremflickr.com/120/200/munnar,kerala" alt="Munnar"><div class="card-body"><h3>Munnar, Kerala</h3><p class="rating">★★★★★</p><p>Tea hills and cool climate.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/alleppey,backwaters" alt="Alleppey"><div class="card-body"><h3>Alleppey, Kerala</h3><p class="rating">★★★★★</p><p>Houseboats and lagoons.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/ooty,tamil,nadu" alt="Ooty"><div class="card-body"><h3>Ooty, Tamil Nadu</h3><p class="rating">★★★★☆</p><p>Hill station charm.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/kodaikanal,tamil,nadu" alt="Kodaikanal"><div class="card-body"><h3>Kodaikanal, Tamil Nadu</h3><p class="rating">★★★★☆</p><p>Lakes and pine forests.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/coorg,karnataka" alt="Coorg"><div class="card-body"><h3>Coorg, Karnataka</h3><p class="rating">★★★★★</p><p>Coffee estates and waterfalls.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/hampi,karnataka" alt="Hampi"><div class="card-body"><h3>Hampi, Karnataka</h3><p class="rating">★★★★★</p><p>UNESCO ruins and boulders.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/pondicherry,beach" alt="Pondicherry"><div class="card-body"><h3>Pondicherry</h3><p class="rating">★★★★☆</p><p>French quarters and cafes.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/hyderabad,charminar" alt="Hyderabad"><div class="card-body"><h3>Hyderabad, Telangana</h3><p class="rating">★★★★☆</p><p>Heritage and biryani.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/visakhapatnam,beach" alt="Visakhapatnam"><div class="card-body"><h3>Visakhapatnam, Andhra</h3><p class="rating">★★★★☆</p><p>Beaches and Araku valley.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/gokarna,beach" alt="Gokarna"><div class="card-body"><h3>Gokarna, Karnataka</h3><p class="rating">★★★★☆</p><p>Pristine coves and temples.</p></div></article>
+    </div>
+
+    <h3 class="group-title">North India</h3>
+    <div class="cards-grid group">
+      <article class="card"><img src="https://loremflickr.com/1200/800/manali,himachal" alt="Manali"><div class="card-body"><h3>Manali, Himachal</h3><p class="rating">★★★★★</p><p>Snow peaks and adventure.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/shimla,himachal" alt="Shimla"><div class="card-body"><h3>Shimla, Himachal</h3><p class="rating">★★★★☆</p><p>Colonial charm in hills.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/leh,ladakh" alt="Leh"><div class="card-body"><h3>Leh, Ladakh</h3><p class="rating">★★★★★</p><p>High-altitude desert.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/srinagar,kashmir" alt="Srinagar"><div class="card-body"><h3>Srinagar, Kashmir</h3><p class="rating">★★★★★</p><p>Dal Lake houseboats.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/jaipur,rajasthan" alt="Jaipur"><div class="card-body"><h3>Jaipur, Rajasthan</h3><p class="rating">★★★★★</p><p>Pink city palaces.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/udaipur,rajasthan" alt="Udaipur"><div class="card-body"><h3>Udaipur, Rajasthan</h3><p class="rating">★★★★★</p><p>City of lakes.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/rishikesh,uttarakhand" alt="Rishikesh"><div class="card-body"><h3>Rishikesh, Uttarakhand</h3><p class="rating">★★★★☆</p><p>Yoga and rafting.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/nainital,uttarakhand" alt="Nainital"><div class="card-body"><h3>Nainital, Uttarakhand</h3><p class="rating">★★★★☆</p><p>Emerald lake getaway.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/agra,taj,mahal" alt="Agra"><div class="card-body"><h3>Agra, Uttar Pradesh</h3><p class="rating">★★★★★</p><p>Taj Mahal wonders.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/amritsar,golden,temple" alt="Amritsar"><div class="card-body"><h3>Amritsar, Punjab</h3><p class="rating">★★★★★</p><p>Golden Temple serenity.</p></div></article>
+    </div>
+
+    <h3 class="group-title">World Destinations</h3>
+    <div class="cards-grid group">
+      <article class="card"><img src="https://loremflickr.com/1200/800/paris,eiffel" alt="Paris"><div class="card-body"><h3>Paris, France</h3><p class="rating">★★★★★</p><p>Art, romance, cuisine.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/bali,beach" alt="Bali"><div class="card-body"><h3>Bali, Indonesia</h3><p class="rating">★★★★★</p><p>Tropical retreats.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/dubai,burj,khalifa" alt="Dubai"><div class="card-body"><h3>Dubai, UAE</h3><p class="rating">★★★★☆</p><p>Skylines and shopping.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/london,bridge" alt="London"><div class="card-body"><h3>London, UK</h3><p class="rating">★★★★☆</p><p>History and theater.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/new,york,skyline" alt="New York"><div class="card-body"><h3>New York, USA</h3><p class="rating">★★★★★</p><p>City that never sleeps.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/tokyo,city" alt="Tokyo"><div class="card-body"><h3>Tokyo, Japan</h3><p class="rating">★★★★★</p><p>Neon and tradition.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/singapore,marina,bay" alt="Singapore"><div class="card-body"><h3>Singapore</h3><p class="rating">★★★★☆</p><p>Gardens and skyline.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/sydney,opera,house" alt="Sydney"><div class="card-body"><h3>Sydney, Australia</h3><p class="rating">★★★★☆</p><p>Harbor and beaches.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/rome,italy" alt="Rome"><div class="card-body"><h3>Rome, Italy</h3><p class="rating">★★★★★</p><p>Ancient wonders.</p></div></article>
+      <article class="card"><img src="https://loremflickr.com/1200/800/phuket,thailand" alt="Phuket"><div class="card-body"><h3>Phuket, Thailand</h3><p class="rating">★★★★☆</p><p>Island paradise.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="hotels" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>Top Hotels</h2>
+      <p>Compare amenities, read reviews, and find the perfect stay.</p>
+    </div>
+    <h3 class="group-title">South India Hotels</h3>
+    <div class="cards-grid group">
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/kochi,hotel" alt="Kerala hotel"><div class="card-body"><h3>Backwater Haven, Kerala</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹9,499/night · Houseboat · Spa</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/munnar,resort" alt="Munnar hotel"><div class="card-body"><h3>Tea Valley Resort, Munnar</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹7,499/night · Tea views · Breakfast</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/ooty,hotel" alt="Ooty hotel"><div class="card-body"><h3>Hill Crest, Ooty</h3><span class="badge">Budget Friendly</span><p class="rating">★★★★☆</p><p class="meta">₹3,999/night · Heater · Wi‑Fi</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/kodaikanal,hotel" alt="Kodaikanal hotel"><div class="card-body"><h3>Lake View Inn, Kodai</h3><span class="badge">Budget Friendly</span><p class="rating">★★★★☆</p><p class="meta">₹4,499/night · Lake view · Breakfast</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/coorg,resort" alt="Coorg hotel"><div class="card-body"><h3>Coffee Estate Stay, Coorg</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹8,499/night · Plantation · Spa</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/hampi,hotel" alt="Hampi hotel"><div class="card-body"><h3>Heritage Lodge, Hampi</h3><span class="badge">Budget Friendly</span><p class="rating">★★★★☆</p><p class="meta">₹3,499/night · Guided tours</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/pondicherry,hotel" alt="Pondicherry hotel"><div class="card-body"><h3>French Quarters Inn</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹6,999/night · Courtyard · Cafe</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/hyderabad,hotel" alt="Hyderabad hotel"><div class="card-body"><h3>Charminar Suites</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹8,499/night · City · Restaurant</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/visakhapatnam,hotel" alt="Vizag hotel"><div class="card-body"><h3>Seaside Inn, Vizag</h3><span class="badge">Budget Friendly</span><p class="rating">★★★★☆</p><p class="meta">₹3,999/night · Sea view</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/gokarna,hotel" alt="Gokarna hotel"><div class="card-body"><h3>Gokarna Cove Resort</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹7,499/night · Beachfront</p><button class="btn-outline">View Rooms</button></div></article>
+    </div>
+
+    <h3 class="group-title">North India Hotels</h3>
+    <div class="cards-grid group">
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/manali,hotel" alt="Manali hotel"><div class="card-body"><h3>Snow Peaks Resort, Manali</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹7,999/night · Mountain view</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/shimla,hotel" alt="Shimla hotel"><div class="card-body"><h3>Colonial Stay, Shimla</h3><span class="badge">Budget Friendly</span><p class="rating">★★★★☆</p><p class="meta">₹4,499/night · Mall Road</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/leh,hotel" alt="Leh hotel"><div class="card-body"><h3>High Desert Lodge, Leh</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹8,999/night · Heater · View</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/srinagar,hotel" alt="Srinagar hotel"><div class="card-body"><h3>Dal Lake Houseboat</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹9,999/night · Lake · Breakfast</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/jaipur,hotel" alt="Jaipur hotel"><div class="card-body"><h3>Pink City Palace</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹12,999/night · Heritage</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/udaipur,hotel" alt="Udaipur hotel"><div class="card-body"><h3>Lake Palace View</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹12,999/night · Lake view</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/rishikesh,hotel" alt="Rishikesh hotel"><div class="card-body"><h3>Ganga Breeze, Rishikesh</h3><span class="badge">Budget Friendly</span><p class="rating">★★★★☆</p><p class="meta">₹3,999/night · River · Yoga</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/nainital,hotel" alt="Nainital hotel"><div class="card-body"><h3>Emerald Lake Inn</h3><span class="badge">Budget Friendly</span><p class="rating">★★★★☆</p><p class="meta">₹4,499/night · Lake view</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/agra,hotel" alt="Agra hotel"><div class="card-body"><h3>Taj Vista Stay, Agra</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹8,499/night · Taj view</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/amritsar,hotel" alt="Amritsar hotel"><div class="card-body"><h3>Golden Stay, Amritsar</h3><span class="badge">Budget Friendly</span><p class="rating">★★★★☆</p><p class="meta">₹3,999/night · Near temple</p><button class="btn-outline">View Rooms</button></div></article>
+    </div>
+
+    <h3 class="group-title">World Hotels</h3>
+    <div class="cards-grid group">
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/paris,hotel" alt="Paris hotel"><div class="card-body"><h3>Ritz Paris</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹49,999/night · Luxury · Spa</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/bali,resort" alt="Bali hotel"><div class="card-body"><h3>Bali Beach Resort</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹14,999/night · Ocean view</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/dubai,hotel" alt="Dubai hotel"><div class="card-body"><h3>Burj Al Arab</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹79,999/night · Iconic · Spa</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/london,hotel" alt="London hotel"><div class="card-body"><h3>London Grand</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹39,999/night · City center</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/new,york,hotel" alt="New York hotel"><div class="card-body"><h3>The Plaza NYC</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹59,999/night · Central Park</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/tokyo,hotel" alt="Tokyo hotel"><div class="card-body"><h3>Park Hyatt Tokyo</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹54,999/night · Skyline</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/singapore,hotel" alt="Singapore hotel"><div class="card-body"><h3>Marina Bay Sands</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹69,999/night · Infinity pool</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/sydney,hotel" alt="Sydney hotel"><div class="card-body"><h3>Harbour View, Sydney</h3><span class="badge">Budget Friendly</span><p class="rating">★★★★☆</p><p class="meta">₹24,999/night · Opera view</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/rome,hotel" alt="Rome hotel"><div class="card-body"><h3>Hotel Roma</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹34,999/night · Colosseum</p><button class="btn-outline">View Rooms</button></div></article>
+      <article class="card hotel"><img src="https://loremflickr.com/1200/800/phuket,resort" alt="Phuket hotel"><div class="card-body"><h3>Phi Phi Retreat</h3><span class="badge">High-rated</span><p class="rating">★★★★★</p><p class="meta">₹19,999/night · Beachfront</p><button class="btn-outline">View Rooms</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="travel" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Travel Options</h2>
+      <p>Choose how you get there with flexible transportation choices.</p>
+    </div>
+    <div class="options-grid">
+      <article class="option">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.5 7l-7.5 5 7.5 5v-4l8 4v-10l-8 4v-4z"/></svg>
+        </div>
+        <h3>Flights</h3>
+        <p>Compare airlines and book the best fares worldwide.</p>
+      </article>
+      <article class="option">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 17h20l-3-7h-14l-3 7zM5 17v3h2v-3M17 17v3h2v-3"/></svg>
+        </div>
+        <h3>Trains</h3>
+        <p>Comfortable routes across countries and scenic landscapes.</p>
+      </article>
+      <article class="option">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="M3 15l2-6h14l2 6"/></svg>
+        </div>
+        <h3>Car Rentals</h3>
+        <p>Flexible pickups, premium vehicles, and transparent pricing.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="packages" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>Featured Packages</h2>
+      <p>Curated bundles with flights, hotels, and guided experiences.</p>
+    </div>
+    <h3 class="group-title">South India Packages</h3>
+    <div class="cards-grid group">
+      <article class="card package"><img src="https://loremflickr.com/1200/800/kerala,backwaters" alt="Kerala"><div class="card-body"><h3>Kerala Backwaters</h3><p class="meta">5 nights · Kochi · Alleppey · Munnar</p><p class="price">₹59,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/munnar,tea" alt="Munnar"><div class="card-body"><h3>Munnar Tea Trails</h3><p class="meta">4 nights · Tea gardens · Eravikulam</p><p class="price">₹44,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/ooty,hills" alt="Ooty"><div class="card-body"><h3>Nilgiri Hills Escape</h3><p class="meta">4 nights · Ooty · Coonoor · Toy Train</p><p class="price">₹39,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/kodaikanal,lake" alt="Kodaikanal"><div class="card-body"><h3>Kodai Lake & Pines</h3><p class="meta">3 nights · Lake · Pine forests</p><p class="price">₹29,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/coorg,coffee" alt="Coorg"><div class="card-body"><h3>Coorg Coffee & Falls</h3><p class="meta">4 nights · Abbey Falls · Plantation</p><p class="price">₹42,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/hampi,ruins" alt="Hampi"><div class="card-body"><h3>Hampi Heritage</h3><p class="meta">3 nights · Ruins · Coracle ride</p><p class="price">₹34,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/pondicherry,beach" alt="Pondicherry"><div class="card-body"><h3>Pondicherry Getaway</h3><p class="meta">3 nights · French quarters · Auroville</p><p class="price">₹31,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/hyderabad,charminar" alt="Hyderabad"><div class="card-body"><h3>Hyderabad Heritage</h3><p class="meta">3 nights · Charminar · Golconda</p><p class="price">₹34,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/visakhapatnam,beach" alt="Vizag"><div class="card-body"><h3>Vizag & Araku</h3><p class="meta">4 nights · Beaches · Araku valley</p><p class="price">₹39,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/gokarna,beach" alt="Gokarna"><div class="card-body"><h3>Gokarna Beach Hopping</h3><p class="meta">3 nights · Coveshore · Temples</p><p class="price">₹29,999 per person</p><button class="btn-primary">See Details</button></div></article>
+    </div>
+
+    <h3 class="group-title">North India Packages</h3>
+    <div class="cards-grid group">
+      <article class="card package"><img src="https://loremflickr.com/1200/800/manali,solang" alt="Manali"><div class="card-body"><h3>Manali Adventure</h3><p class="meta">4 nights · Solang · Rohtang</p><p class="price">₹49,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/shimla,himachal" alt="Shimla"><div class="card-body"><h3>Shimla Colonial</h3><p class="meta">3 nights · Mall Road · Jakhoo</p><p class="price">₹31,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/leh,ladakh" alt="Leh"><div class="card-body"><h3>Ladakh Explorer</h3><p class="meta">6 nights · Nubra · Pangong</p><p class="price">₹89,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/srinagar,dal,lake" alt="Srinagar"><div class="card-body"><h3>Kashmir Serenity</h3><p class="meta">5 nights · Dal Lake · Gulmarg</p><p class="price">₹74,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/jaipur,amber" alt="Jaipur"><div class="card-body"><h3>Jaipur Royal</h3><p class="meta">3 nights · Amber · Hawa Mahal</p><p class="price">₹39,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/udaipur,lake" alt="Udaipur"><div class="card-body"><h3>Udaipur Lakes</h3><p class="meta">3 nights · City Palace · Pichola</p><p class="price">₹42,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/rishikesh,ganga" alt="Rishikesh"><div class="card-body"><h3>Rishikesh Wellness</h3><p class="meta">4 nights · Yoga · Ganga Aarti</p><p class="price">₹32,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/nainital,lake" alt="Nainital"><div class="card-body"><h3>Nainital Lake Tour</h3><p class="meta">3 nights · Boating · Mall Road</p><p class="price">₹29,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/agra,taj,mahal" alt="Agra"><div class="card-body"><h3>Taj & Fatehpur</h3><p class="meta">3 nights · Taj · Fatehpur Sikri</p><p class="price">₹36,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/amritsar,golden,temple" alt="Amritsar"><div class="card-body"><h3>Amritsar & Wagah</h3><p class="meta">3 nights · Golden Temple · Wagah</p><p class="price">₹31,999 per person</p><button class="btn-primary">See Details</button></div></article>
+    </div>
+
+    <h3 class="group-title">World Packages</h3>
+    <div class="cards-grid group">
+      <article class="card package"><img src="https://loremflickr.com/1200/800/paris,eiffel" alt="Paris"><div class="card-body"><h3>Paris & Versailles</h3><p class="meta">5 nights · Louvre · Versailles</p><p class="price">₹1,49,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/bali,beach" alt="Bali"><div class="card-body"><h3>Bali Retreat</h3><p class="meta">6 nights · Ubud · Seminyak</p><p class="price">₹99,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/dubai,skyline" alt="Dubai"><div class="card-body"><h3>Dubai Highlights</h3><p class="meta">4 nights · Burj · Desert Safari</p><p class="price">₹89,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/london,thames" alt="London"><div class="card-body"><h3>London City</h3><p class="meta">5 nights · Westminster · Thames</p><p class="price">₹1,39,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/new,york,skyline" alt="New York"><div class="card-body"><h3>New York Icons</h3><p class="meta">5 nights · Times Sq · Central Park</p><p class="price">₹1,59,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/tokyo,city" alt="Tokyo"><div class="card-body"><h3>Tokyo Explorer</h3><p class="meta">6 nights · Shibuya · Asakusa</p><p class="price">₹1,49,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/singapore,marina,bay" alt="Singapore"><div class="card-body"><h3>Singapore City</h3><p class="meta">4 nights · Marina · Sentosa</p><p class="price">₹99,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/sydney,opera,house" alt="Sydney"><div class="card-body"><h3>Sydney & Blue Mtn</h3><p class="meta">5 nights · Harbour · Blue Mountains</p><p class="price">₹1,49,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/rome,italy" alt="Rome"><div class="card-body"><h3>Rome & Vatican</h3><p class="meta">5 nights · Colosseum · Vatican</p><p class="price">₹1,29,999 per person</p><button class="btn-primary">See Details</button></div></article>
+      <article class="card package"><img src="https://loremflickr.com/1200/800/phuket,thailand" alt="Phuket"><div class="card-body"><h3>Phuket & Phi Phi</h3><p class="meta">5 nights · Beaches · Island tour</p><p class="price">₹89,999 per person</p><button class="btn-primary">See Details</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Sign in to TripNest</h2>
+      <p>Access your bookings, saved trips, and exclusive deals.</p>
+    </div>
+    <div class="signin">
+      <form class="signin-card" action="#">
+        <div class="form-row">
+          <input type="email" placeholder="Email address">
+          <input type="password" placeholder="Password">
+        </div>
+        <div class="signin-actions">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button class="btn-primary" type="submit">Sign In</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="#">TripNest</a>
+      <p>Plan smarter. Travel better.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#destinations">Destinations</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#travel">Travel</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Sign In</a>
+    </div>
+    <p class="copyright">© 2026 TripNest. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+<script>
+var stateCities={
+  "Kerala":["Thiruvananthapuram","Kochi","Kozhikode","Thrissur","Alappuzha","Munnar","Thekkady","Wayanad","Kollam","Palakkad","Kannur","Kottayam"],
+  "Tamil Nadu":["Chennai","Coimbatore","Madurai","Tiruchirappalli","Salem","Erode","Vellore","Ooty","Kodaikanal","Rameswaram","Kanyakumari","Thanjavur"],
+  "Karnataka":["Bengaluru","Mysuru","Mangalore","Udupi","Madikeri","Hampi","Gokarna","Belagavi","Hubballi","Davanagere","Chikmagalur","Badami"],
+  "Andhra Pradesh":["Visakhapatnam","Vijayawada","Guntur","Tirupati","Nellore","Kurnool","Rajahmundry","Kakinada","Chittoor","Srikakulam","Anantapur","Kadapa"],
+  "Telangana":["Hyderabad","Warangal","Nizamabad","Karimnagar","Khammam","Nalgonda","Mahbubnagar","Siddipet","Adilabad","Suryapet","Sangareddy","Jagtial"],
+  "Maharashtra":["Mumbai","Pune","Nashik","Nagpur","Aurangabad","Kolhapur","Satara","Shirdi","Lonavala","Mahabaleshwar","Alibag","Solapur"],
+  "Goa":["Panaji","Margao","Mapusa","Vasco da Gama","Calangute","Candolim","Baga","Anjuna","Ponda","Colva","Arambol","Betalbatim"],
+  "Rajasthan":["Jaipur","Udaipur","Jodhpur","Jaisalmer","Ajmer","Pushkar","Bikaner","Kota","Alwar","Mount Abu","Chittorgarh","Bharatpur"],
+  "Uttar Pradesh":["Agra","Lucknow","Varanasi","Prayagraj","Kanpur","Mathura","Vrindavan","Ayodhya","Noida","Ghaziabad","Meerut","Jhansi"],
+  "Himachal Pradesh":["Shimla","Manali","Dharamshala","Dalhousie","Kangra","Kullu","Mandi","Solan","Hamirpur","Una","Bilaspur","Chamba"],
+  "Uttarakhand":["Dehradun","Rishikesh","Haridwar","Nainital","Mussoorie","Almora","Badrinath","Kedarnath","Haldwani","Ramnagar","Pithoragarh","Joshimath"],
+  "Jammu and Kashmir":["Srinagar","Jammu","Anantnag","Baramulla","Gulmarg","Pahalgam","Kupwara","Pulwama","Kathua","Udhampur","Rajouri","Katra"],
+  "Ladakh":["Leh","Kargil","Diskit","Khaltsi","Nyoma","Tangtse","Padum","Choglamsar","Basgo","Hemis","Nubra","Turtuk"],
+  "Delhi":["New Delhi","Old Delhi","Connaught Place","Chandni Chowk","Saket","Hauz Khas","Dwarka","Rohini","Karol Bagh","Lajpat Nagar","Pitampura","Vasant Kunj"],
+  "Gujarat":["Ahmedabad","Surat","Vadodara","Rajkot","Jamnagar","Junagadh","Bhavnagar","Bhuj","Dwarka","Somnath","Gandhinagar","Saputara"],
+  "West Bengal":["Kolkata","Darjeeling","Siliguri","Digha","Kalimpong","Asansol","Howrah","Murshidabad","Cooch Behar","Bolpur","Bishnupur","Sundarbans"]
+};
+var stateSelect=document.getElementById("state-select");
+var cityList=document.getElementById("city-list");
+var selectedWrap=document.getElementById("selected-cities");
+var saveBtn=document.getElementById("save-cities");
+Object.keys(stateCities).sort().forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;stateSelect.appendChild(o)});
+function renderCities(state){cityList.innerHTML="";selectedWrap.innerHTML="";if(!state||!stateCities[state])return;stateCities[state].forEach(function(c){var id="city-"+c.replace(/\s+/g,"-").toLowerCase();var label=document.createElement("label");label.className="city-item";var input=document.createElement("input");input.type="checkbox";input.value=c;input.id=id;var span=document.createElement("span");span.textContent=c;label.appendChild(input);label.appendChild(span);cityList.appendChild(label);input.addEventListener("change",updateSelected)})}
+function updateSelected(){var checked=[].map.call(cityList.querySelectorAll("input:checked"),function(i){return i.value});selectedWrap.innerHTML="";checked.forEach(function(c){var chip=document.createElement("span");chip.className="chip";chip.textContent=c;selectedWrap.appendChild(chip)})}
+stateSelect.addEventListener("change",function(e){renderCities(e.target.value)});
+saveBtn.addEventListener("click",function(){var chosen=[].map.call(cityList.querySelectorAll("input:checked"),function(i){return i.value});if(chosen.length){localStorage.setItem("tripnest_selected_cities",JSON.stringify({state:stateSelect.value,cities:chosen}))}});
+</script>
+</html>

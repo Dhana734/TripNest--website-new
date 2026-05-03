@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TripNest | Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Poppins',system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+
+:root{
+  --brand:#2563eb;
+  --brand-2:#7c3aed;
+  --accent:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+  --border:#e2e8f0;
+  --muted:#64748b;
+}
+
+/* HEADER */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:20px;background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.2px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{padding:8px 14px;border-radius:10px;font-size:14px;font-weight:500;color:#334155;transition:background .15s,color .15s}
+.nav a:hover{background:#f1f5f9;color:#0f172a}
+.nav .cta{background:var(--accent);color:#fff;padding:8px 18px;border-radius:10px}
+.nav .cta:hover{opacity:.9}
+
+/* PAGE */
+.login-page{background:linear-gradient(135deg,#eff6ff 0%,#f5f3ff 100%)}
+
+/* WRAP */
+.login-wrap{
+  min-height:calc(100vh - 64px);
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 24px;
+}
+
+/* SHELL */
+.login-shell{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  max-width:940px;width:100%;
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 24px 64px rgba(15,23,42,.13),0 4px 16px rgba(15,23,42,.06);
+}
+
+/* LEFT BRAND */
+.login-brand{
+  position:relative;overflow:hidden;
+  padding:52px 44px;
+  background:linear-gradient(150deg,#1e3a8a 0%,#2563eb 50%,#6d28d9 100%);
+  color:#fff;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:520px;
+}
+.login-brand::before{
+  content:'';position:absolute;
+  width:360px;height:360px;border-radius:50%;
+  background:rgba(255,255,255,0.06);
+  top:-100px;right:-100px;
+}
+.login-brand::after{
+  content:'';position:absolute;
+  width:220px;height:220px;border-radius:50%;
+  background:rgba(255,255,255,0.04);
+  bottom:40px;right:20px;
+}
+.login-badge{
+  display:inline-block;padding:5px 14px;border-radius:999px;
+  background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);
+  font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  color:rgba(255,255,255,0.9);margin-bottom:22px;width:fit-content;
+  position:relative;z-index:1;
+}
+.login-brand h1{
+  font-size:clamp(26px,2.8vw,34px);font-weight:700;line-height:1.2;
+  margin-bottom:14px;position:relative;z-index:1;
+}
+.login-brand>p{
+  font-size:14px;color:rgba(255,255,255,0.72);line-height:1.65;
+  margin-bottom:32px;max-width:300px;position:relative;z-index:1;
+}
+.login-perks{display:flex;flex-direction:column;gap:13px;position:relative;z-index:1;}
+.login-perks span{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.85)}
+.perk-check{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.35);
+  display:flex;align-items:center;justify-content:center;
+}
+.perk-check svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* RIGHT FORM */
+.login-form-pane{
+  background:#fff;padding:48px 44px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.login-top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:36px;
+}
+.login-top .logo{font-size:18px}
+.login-top a:last-child{
+  font-size:12px;color:var(--muted);font-weight:500;
+  padding:6px 12px;border-radius:8px;border:1px solid var(--border);
+  transition:background .15s,color .15s;
+}
+.login-top a:last-child:hover{background:#f8fafc;color:#0f172a}
+
+.login-form-title{font-size:22px;font-weight:700;color:#0f172a;margin-bottom:5px}
+.login-form-sub{font-size:13px;color:var(--muted);margin-bottom:28px}
+
+/* FIELDS */
+.login-form{display:flex;flex-direction:column}
+.login-field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.login-field label{font-size:12px;font-weight:600;color:#334155;letter-spacing:.3px}
+.login-field input{
+  height:46px;border:1.5px solid var(--border);border-radius:10px;
+  padding:0 14px;font-size:14px;color:#0f172a;background:#f8fafc;outline:none;
+  transition:border-color .2s,background .2s,box-shadow .2s;-webkit-appearance:none;
+}
+.login-field input::placeholder{color:#94a3b8}
+.login-field input:hover{border-color:#cbd5e1;background:#fff}
+.login-field input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+
+/* Options row */
+.login-options{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:22px;
+}
+.remember{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+.remember input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand);cursor:pointer}
+.forgot{font-size:13px;color:var(--brand);font-weight:500;transition:color .15s}
+.forgot:hover{color:var(--brand-2)}
+
+/* Error */
+.form-error{
+  display:none;font-size:12px;color:#dc2626;
+  background:#fef2f2;border:1px solid #fecaca;
+  border-radius:8px;padding:10px 14px;margin-bottom:14px;
+}
+
+/* Submit */
+.login-submit{
+  width:100%;height:48px;border:none;border-radius:12px;
+  background:var(--accent);color:#fff;font-size:14px;font-weight:600;
+  cursor:pointer;letter-spacing:.3px;transition:opacity .2s,transform .1s;
+  margin-bottom:18px;
+}
+.login-submit:hover{opacity:.9}
+.login-submit:active{transform:scale(.99)}
+
+/* Register prompt */
+.login-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:6px;font-size:13px;color:var(--muted);margin-bottom:24px;
+}
+.login-row a{color:var(--brand);font-weight:600;transition:color .15s}
+.login-row a:hover{color:var(--brand-2)}
+
+/* Divider */
+.or-divider{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.or-line{flex:1;height:1px;background:var(--border)}
+.or-divider span{font-size:11px;color:#94a3b8;white-space:nowrap;letter-spacing:1px;text-transform:uppercase}
+
+/* Social */
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.social-btn{
+  height:44px;background:#f8fafc;border:1.5px solid var(--border);
+  border-radius:10px;color:#334155;font-size:13px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  cursor:pointer;transition:border-color .15s,background .15s,color .15s;
+}
+.social-btn:hover{border-color:#cbd5e1;background:#fff;color:#0f172a}
+
+/* Mobile */
+@media(max-width:720px){
+  .login-shell{grid-template-columns:1fr}
+  .login-brand{display:none}
+  .login-form-pane{padding:36px 24px}
+}
+</style>
+</head>
+<body class="login-page">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">TripNest</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html#destinations">Destinations</a>
+      <a href="index.html#hotels">Hotels</a>
+      <a href="index.html#packages">Packages</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="register.html">Register</a>
+      <a href="login.html" class="cta" aria-current="page">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main class="login-wrap">
+  <section class="login-shell" aria-labelledby="signin-title">
+
+    <!-- LEFT PANEL -->
+    <div class="login-brand">
+      <span class="login-badge">TripNest Member Access</span>
+      <h1>Welcome back, explorer.</h1>
+      <p>Login to manage bookings, track itineraries, and unlock member-only travel drops.</p>
+      <div class="login-perks">
+        <span>
+          <span class="perk-check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+          Fast checkout with saved travellers
+        </span>
+        <span>
+          <span class="perk-check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+          Real-time booking updates
+        </span>
+        <span>
+          <span class="perk-check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+          Priority support for members
+        </span>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-form-pane">
+      <div class="login-top">
+        <a class="logo" href="index.html">TripNest</a>
+        <a href="index.html">Back to home</a>
+      </div>
+
+      <h2 class="login-form-title" id="signin-title">Login</h2>
+      <p class="login-form-sub">Continue to your trips and saved places.</p>
+
+      <form class="login-form" id="login-form" novalidate>
+
+        <div class="login-field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+
+        <div class="login-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+
+        <div class="login-options">
+          <label class="remember">
+            <input type="checkbox" id="remember"> Remember me
+          </label>
+          <a class="forgot" href="#">Forgot password?</a>
+        </div>
+
+        <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+
+        <button class="login-submit" type="submit">Login to TripNest</button>
+      </form>
+
+      <div class="login-row">
+        <span>New to TripNest?</span>
+        <a href="register.html">Create account</a>
+      </div>
+
+      <div class="or-divider">
+        <div class="or-line"></div>
+        <span>or continue with</span>
+        <div class="or-line"></div>
+      </div>
+
+      <div class="social-row">
+        <button type="button" class="social-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          Google
+        </button>
+        <button type="button" class="social-btn">
+          <svg width="15" height="16" viewBox="0 0 24 24" fill="#555">
+            <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+          </svg>
+          Apple
+        </button>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var form  = document.getElementById('login-form');
+  var errEl = document.getElementById('login-error');
+
+  function showErr(msg){errEl.textContent=msg;errEl.style.display='block';}
+  function clearErr(){errEl.style.display='none';}
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();clearErr();
+    var em=document.getElementById('email').value.trim();
+    var pw=document.getElementById('password').value;
+    if(!em||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showErr('Please enter a valid email address.');return;}
+    if(!pw){showErr('Please enter your password.');return;}
+    window.location.href='index.html';
+  });
+})();
+</script>
+</body>
+</html>
